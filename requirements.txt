@@ -1,0 +1,3 @@
+# Python dependencies for the lab scripts
+ldap3>=2.9.1
+impacket>=0.11.0  # Required for kerberoast.py (install with pip install impacket)

@@ -1,0 +1,9 @@
+# Ignore Python caches and sensitive output
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+venv/
+hashes.txt
+report.json

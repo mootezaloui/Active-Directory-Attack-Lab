@@ -1,0 +1,29 @@
+
+### 3. `docker-compose.yml`
+
+
+services:
+  ad_dc:
+    image: instantlinux/samba-dc:latest
+    container_name: ad_dc
+    hostname: dc1
+    privileged: true
+    environment:
+      TZ: UTC
+      SAMBA_DOMAIN: LAB
+      SAMBA_REALM: LAB.LOCAL
+      SAMBA_ADMIN_PASS: Passw0rd!
+    ports:
+      - "389:389"    # LDAP
+      - "636:636"    # LDAPS
+      - "88:88"      # Kerberos
+      - "464:464"    # kpasswd
+      - "445:445"    # SMB
+      - "3268:3268"  # Global catalog
+      - "3269:3269"  # Global catalog (secure)
+    volumes:
+      - ad_data:/var/lib/samba
+    # A privileged container is required because Samba needs extended attributes
+
+volumes:
+  ad_data:
